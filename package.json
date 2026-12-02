@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "check": "tsx src/index.ts",
+    "timeline": "tsx src/timeline-cli.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

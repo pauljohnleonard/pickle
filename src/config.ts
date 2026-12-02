@@ -22,3 +22,14 @@ export const sessionCsvColumns = {
 
 /** Match if bank description contains reference (case-insensitive) and dates within this many days. */
 export const matchWindowDays = 7;
+
+/** Halifax export + played.txt flow (project root). */
+export const halifaxConfig = {
+  playedFile: 'played.txt',
+  statementFile: '' as string,
+  merchantFilter: 'FROME INDOOR PICKLEBALL',
+  /** Used when played.txt lines omit the year (`mon 9 nov`); weekday picks 2025 vs 2026. */
+  defaultSessionYear: 2026,
+  /** Ignore played sessions and pickle payments before this day (ISO). */
+  cutoffDateIso: '2026-09-04',
+};

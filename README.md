@@ -1,8 +1,22 @@
 # Pickle — session payment checker
 
-Small CLI to check whether bank payments cover your pickleball sessions.
+Check that Halifax payments to **Frome Indoor Pickleball** cover every day you played.
 
-You drop **session records** (who played, when, expected fee) and a **bank export** (CSV) into `data/`, then run:
+## Quick use (your files)
+
+1. **`played.txt`** — one line per session: `wed 25 nov` (Mon/Wed £6, Fri £8) or an outing like `wells 2 dec 8` (label, date, amount in pounds).
+2. **`Statements*.txt`** — Halifax statement export in the project root (already gitignored).
+
+```sh
+npm install
+npm run check
+```
+
+The tool pulls lines containing `FROME INDOOR PICKLEBALL`, ignores rows before **`cutoffDateIso` in `src/config.ts`** (default **04/09/2026**), matches each payment to a session only **on or after** that session day, splits bulk payments (e.g. £20 = £8+£8+£6), and reports unpaid sessions or leftover balance.
+
+---
+
+Legacy CSV layout (optional): drop session and bank CSVs into `data/` and use the older matchers in `src/parseSessions.ts` / `src/parseBank.ts`. The default `npm run check` uses `played.txt` + Halifax export above.
 
 ```sh
 npm install
