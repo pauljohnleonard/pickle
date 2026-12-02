@@ -1,0 +1,16 @@
+{
+  "name": "pickle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reconcile pickleball session attendance with bank payments",
+  "type": "module",
+  "scripts": {
+    "check": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
